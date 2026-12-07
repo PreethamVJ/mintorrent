@@ -1,30 +1,19 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Navbar from './components/Navbar';
-import Home from './components/Home';
-import Create from './components/Create';
-import Download from './components/Download';
-
-const DEFAULT_PEER_ID = 'peer-' + Math.floor(Math.random() * 100000);
+import BrowsePage from './pages/BrowsePage';
+import SeedPage from './pages/SeedPage';
+import DownloadPage from './pages/DownloadPage';
 
 export default function App() {
-  const [view, setView] = useState('home');
-  const [peerId, setPeerId] = useState(DEFAULT_PEER_ID);
-
-  useEffect(() => {
-    const stored = localStorage.getItem('mintorrent_peer_id');
-    if (stored) setPeerId(stored);
-    else {
-      localStorage.setItem('mintorrent_peer_id', peerId);
-    }
-  }, []);
+  const [view, setView] = useState('browse');
 
   return (
     <div className="app">
-      <Navbar view={view} onNavigate={setView} peerId={peerId} />
+      <Navbar view={view} onNavigate={setView} />
       <div className="container">
-        {view === 'home' && <Home peerId={peerId} />}
-        {view === 'create' && <Create peerId={peerId} />}
-        {view === 'download' && <Download peerId={peerId} />}
+        {view === 'browse' && <BrowsePage />}
+        {view === 'seed' && <SeedPage />}
+        {view === 'download' && <DownloadPage />}
       </div>
     </div>
   );

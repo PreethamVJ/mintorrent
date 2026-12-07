@@ -9,15 +9,14 @@ dist/
 build/
 *.local
 
-# Environment
+# Environment files
 .env
 .env.local
 .env.*.local
 
-# Runtime data (created by the server at runtime)
-server/storage/
-server/data/
-server/*.json
+# Runtime data (created when peers/tracker run)
+storage/
+tracker-storage/
 
 # IDE
 .vscode/
@@ -26,6 +25,14 @@ server/*.json
 *.swo
 .DS_Store
 
+# Lock files (not needed for this project)
+package-lock.json
+package-lock.yaml
+
+# OS
+Thumbs.db
+
 # Logs
 logs/
 *.log
+
